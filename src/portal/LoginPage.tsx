@@ -5,9 +5,11 @@ import { Button } from "../components/ui/Button";
 import { ApiError } from "../lib/api";
 import { Logo } from "../components/Logo";
 import { MailIcon, LockIcon } from "../components/ui/icons";
+import { useDocumentTitle } from "../lib/useDocumentTitle";
 
 export function LoginPage() {
   const { patient, loading, login } = useAuth();
+  useDocumentTitle("Zealthy — Sign in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);

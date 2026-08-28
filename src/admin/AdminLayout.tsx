@@ -1,8 +1,11 @@
 import { Link, Outlet } from "react-router-dom";
 import { Logo } from "../components/Logo";
 import { ArrowRightIcon } from "../components/ui/icons";
+import { useDocumentTitle } from "../lib/useDocumentTitle";
 
 export function AdminLayout() {
+  useDocumentTitle("Zealthy — mini-EMR");
+
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/80 backdrop-blur-sm">

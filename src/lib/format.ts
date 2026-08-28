@@ -32,6 +32,15 @@ export function toDateInput(iso: string): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+export function initials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
 export const REPEAT_LABELS: Record<string, string> = {
   none: "One-time",
   weekly: "Weekly",
