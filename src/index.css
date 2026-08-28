@@ -7,6 +7,7 @@
 body {
   margin: 0;
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  background: #f6f7f9;
+  background: #f8fafc;
   color: #16171d;
+  -webkit-font-smoothing: antialiased;
 }
