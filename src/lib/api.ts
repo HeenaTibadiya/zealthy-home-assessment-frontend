@@ -10,7 +10,7 @@ import type {
   RepeatRule,
 } from "./types";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const BASE_URL = import.meta.env.ZEALTHY_API_URL || "http://localhost:4000";
 const TOKEN_KEY = "zealthy_token";
 
 export function getToken(): string | null {

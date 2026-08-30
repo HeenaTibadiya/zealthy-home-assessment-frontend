@@ -18,7 +18,7 @@ Pairs with the API at [`zealthy-backend`](../zealthy-backend) (must be running f
 
 ```bash
 npm install
-cp .env.example .env    # VITE_API_URL, defaults to http://localhost:4000
+cp .env.example .env    # ZEALTHY_API_URL, defaults to http://localhost:4000
 npm run dev               # http://localhost:5173
 ```
 
@@ -35,5 +35,8 @@ Seeded login credentials for the Patient Portal:
 
 Any static host works (Vercel, Netlify). This repo includes `vercel.json` with an SPA rewrite so client-side routes like `/admin/patients/3` resolve correctly on refresh.
 
-1. Set the `VITE_API_URL` environment variable on the host to your deployed backend's URL.
+1. Set the `ZEALTHY_API_URL` environment variable on the host to your deployed backend's URL.
+   (Not `VITE_API_URL` — Vite's default `VITE_` prefix is on Vercel's list of recognized
+   framework prefixes and can be blocked/flagged there; `vite.config.ts` configures a custom
+   `ZEALTHY_` prefix instead, which still gets exposed to the client the same way.)
 2. Build command: `npm run build`, output directory: `dist`.
