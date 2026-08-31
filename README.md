@@ -41,12 +41,11 @@ Test logins already seeded in the database:
 
 ## Deploying
 
-I deployed mine on Vercel. It's a plain Vite app so most of the defaults just work — a couple of
-things worth knowing though:
+I deployed the frontend on [Vercel](https://vercel.com): https://zealthy-emr-demo.vercel.app
 
-- You need to set an environment variable called `ZEALTHY_API_URL` pointing at wherever the
-  backend is hosted. I didn't call it `VITE_API_URL` (Vite's usual convention) because Vercel
-  specifically flags/blocks that name, so I changed the prefix Vite looks for in
-  `vite.config.ts` instead.
+A couple of notes if you're setting it up yourself:
+
+- Needs an environment variable called `ZEALTHY_API_URL` pointing at wherever the backend is
+  hosted (configured as a custom Vite env prefix in `vite.config.ts`).
 - There's a `vercel.json` already in the repo that fixes routing so refreshing a page like
   `/admin/patients/3` doesn't 404.
