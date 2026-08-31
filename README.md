@@ -1,42 +1,52 @@
 # Zealthy Frontend
 
-React (Vite + TypeScript + Tailwind) frontend for the Zealthy mini-EMR / Patient Portal exercise.
+This is the frontend part of my Zealthy coding exercise. Built with React (using Vite) and
+TypeScript, styled with Tailwind CSS.
 
-Pairs with the API at [`zealthy-backend`](../zealthy-backend) (must be running for this app to do anything useful).
+There are two parts to it:
+1. A **Patient Portal** at `/` — a patient logs in and can see their upcoming appointments and
+   prescriptions.
+2. An **admin section** at `/admin` — where staff manage patients, appointments, and
+   prescriptions. No login here, since the exercise instructions said this part didn't need auth.
 
-## Routes
+This app needs the backend running too — see [zealthy-backend](https://github.com/HeenaTibadiya/zealthy-home-assessment-backend).
+Without it, nothing here actually loads any data.
 
-- **`/`** — Patient Portal login (email + password)
-- **`/portal`** — summary: basic info + anything within the next 7 days
-- **`/portal/appointments`** — full appointment schedule, next 3 months
-- **`/portal/prescriptions`** — prescriptions + refill schedule, next 3 months
-- **`/admin`** — mini-EMR, unauthenticated per the exercise spec: patients table
-- **`/admin/patients/new`** — create a patient (sets their portal login password)
-- **`/admin/patients/:id`** — patient detail: edit info, full appointment/prescription CRUD (create, edit, end a recurring series, delete)
+## Pages
 
-## Setup
+- `/` — login page for patients
+- `/portal` — after logging in, a quick summary of what's coming up in the next 7 days
+- `/portal/appointments` — full list of upcoming appointments (next 3 months)
+- `/portal/prescriptions` — full list of prescriptions and their refill dates
+- `/admin` — table of all patients
+- `/admin/patients/new` — form to add a new patient (you set their password here too, so they
+  can log into the portal)
+- `/admin/patients/:id` — one patient's full info, plus add/edit/delete for their appointments
+  and prescriptions
+
+## Running it locally
 
 ```bash
 npm install
-cp .env.example .env    # ZEALTHY_API_URL, defaults to http://localhost:4000
-npm run dev               # http://localhost:5173
+cp .env.example .env
+npm run dev
 ```
 
-Start the backend first (see [`../zealthy-backend`](../zealthy-backend)) — the portal login and every admin/patient page call it directly.
+Runs on http://localhost:5173. Make sure the backend is running too — it defaults to expecting
+it at http://localhost:4000 (change that in `.env` if needed).
 
-Seeded login credentials for the Patient Portal:
-
-| Email | Password |
-|---|---|
-| mark@some-email-provider.net | Password123! |
-| lisa@some-email-provider.net | Password123! |
+Test logins already seeded in the database:
+- mark@some-email-provider.net / Password123!
+- lisa@some-email-provider.net / Password123!
 
 ## Deploying
 
-Any static host works (Vercel, Netlify). This repo includes `vercel.json` with an SPA rewrite so client-side routes like `/admin/patients/3` resolve correctly on refresh.
+I deployed mine on Vercel. It's a plain Vite app so most of the defaults just work — a couple of
+things worth knowing though:
 
-1. Set the `ZEALTHY_API_URL` environment variable on the host to your deployed backend's URL.
-   (Not `VITE_API_URL` — Vite's default `VITE_` prefix is on Vercel's list of recognized
-   framework prefixes and can be blocked/flagged there; `vite.config.ts` configures a custom
-   `ZEALTHY_` prefix instead, which still gets exposed to the client the same way.)
-2. Build command: `npm run build`, output directory: `dist`.
+- You need to set an environment variable called `ZEALTHY_API_URL` pointing at wherever the
+  backend is hosted. I didn't call it `VITE_API_URL` (Vite's usual convention) because Vercel
+  specifically flags/blocks that name, so I changed the prefix Vite looks for in
+  `vite.config.ts` instead.
+- There's a `vercel.json` already in the repo that fixes routing so refreshing a page like
+  `/admin/patients/3` doesn't 404.
